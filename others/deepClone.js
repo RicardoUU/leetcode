@@ -2,9 +2,12 @@
 
 function deepClone(obj) {
   if (obj === null) return null;
+  // 基本类型直接返回
   if (typeof obj !== 'object') return obj;
+  // 日期和正则表达式需要特殊处理
   if (obj instanceof Date) return new Date(obj);
   if (obj instanceof RegExp) return new RegExp(obj);
+  
  // map、set、weakmap、weakset等类型需要特殊处理
   if (obj instanceof Map) {
     const newMap = new Map();
@@ -37,6 +40,7 @@ function deepClone(obj) {
   
 
 
+  // 以下是处理普通对象和数组的逻辑
   let newObj = new obj.constructor(); // 保持继承链
   for (let key in obj) { // 遍历obj的自有属性,数组和对象
     if (obj.hasOwnProperty(key)) { // 只复制自有属性
